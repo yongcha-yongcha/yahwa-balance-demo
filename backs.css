@@ -1,0 +1,115 @@
+/* 오늘의 밸런스 — 뒷면 컨셉 B1~B4. 큰 카드 = 한 장의 페이지(테두리 없음), 그 안의 A · B 카드만 따로 떠 있고 카드를 눌러 고른다 */
+.bk{position:absolute;inset:0;overflow:hidden;color:var(--n800)}
+.bk .qq{position:absolute;left:20px;right:20px;text-align:center;font:900 26px/32px var(--sans);letter-spacing:-1px;color:var(--n800)}
+.bk .pk{position:absolute;cursor:pointer;transition:transform 420ms var(--ease-io),opacity 260ms var(--ease-out),filter 260ms}
+.bk .pk:active{filter:brightness(.97)}
+.bk .ans{display:block;font:900 26px/32px var(--sans);letter-spacing:-.8px;color:var(--n800)}
+.bk .sb2{display:block;margin-top:2px;font:600 12px/16px var(--sans);color:var(--n700)}
+.bk .pct{display:block;margin-top:8px;font:900 22px/26px var(--sans);font-variant-numeric:tabular-nums;color:var(--n800)}
+.bk .stamp2{position:absolute;right:-10px;top:-12px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 11px/14px var(--sans);color:var(--n800);background:#fff;transform:rotate(-14deg);box-shadow:inset 0 0 0 2px var(--n800),inset 0 0 0 5px #fff,inset 0 0 0 6.5px var(--n800);z-index:3;animation:press2 260ms var(--ease-out) both}
+@keyframes press2{from{opacity:0;transform:rotate(-14deg) scale(1.35)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
+.bk .tip2{position:absolute;font:700 12px/16px var(--sans);color:var(--n800);background:#fff;border-radius:12px;padding:7px 10px;box-shadow:inset 0 0 0 1.5px var(--n800)}
+.bk.pa .pk.b,.bk.pb .pk.a{opacity:.45;filter:saturate(.4)}
+@media (prefers-reduced-motion:reduce){.bk .pk{transition:opacity 160ms}.bk .stamp2{animation:none}.bk .sway{animation:none!important}}
+
+/* ── B1 무대 — 표지와 같은 빛줄기, 큰 스티커 카드 두 장, 별 모양 VS, 아래서 지켜보는 하트 ── */
+.b1{background:var(--s100)}
+.b1 .rays{position:absolute;left:50%;top:300px;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.6) 0 7deg,rgba(255,255,255,0) 7deg 18deg);
+  -webkit-mask:radial-gradient(closest-side,#000 25%,transparent 72%);mask:radial-gradient(closest-side,#000 25%,transparent 72%)}
+.b1 .tagq{position:absolute;left:50%;top:22px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--n800);font:700 12px/1 var(--sans);white-space:nowrap}
+.b1 .qq{top:62px}
+.b1 .pk{top:118px;width:140px;height:212px;border-radius:20px;background:#fff;border:2px solid var(--n800);box-shadow:0 6px 0 rgba(57,68,77,.18);text-align:center}
+.b1 .pk.a{left:18px;transform:rotate(-5deg)}.b1 .pk.b{right:18px;transform:rotate(5deg)}
+.b1 .pk .band{height:34px;border-radius:18px 18px 0 0;border-bottom:2px solid var(--n800);display:grid;place-items:center;font:900 18px/1 var(--sans);color:var(--n800)}
+.b1 .pk.a .band{background:var(--s300)}.b1 .pk.b .band{background:var(--r300)}
+.b1 .pk .pic{margin:8px auto -2px}
+.b1 .vs2{position:absolute;left:50%;top:194px;width:66px;height:66px;margin-left:-33px;display:grid;place-items:center;z-index:2;transform:rotate(-8deg)}
+.b1 .vs2 svg{position:absolute;inset:0}
+.b1 .vs2 span{position:relative;font:italic 900 22px/1 var(--sans);letter-spacing:-1px;color:var(--n800)}
+.b1 .peek{position:absolute;right:-8px;bottom:-30px;width:140px;height:140px;object-fit:contain;transition:transform 360ms var(--ease-out)}
+.b1 .tip2{left:22px;bottom:40px}
+.b1 .tip2::after{content:"";position:absolute;right:-7px;top:50%;width:10px;height:10px;margin-top:-5px;background:#fff;border-right:1.5px solid var(--n800);border-top:1.5px solid var(--n800);transform:rotate(45deg)}
+.b1.pa .pk.a{transform:translateY(-10px) rotate(-7deg) scale(1.04)}
+.b1.pb .pk.b{transform:translateY(-10px) rotate(7deg) scale(1.04)}
+.b1.pa .pk.b{transform:translateY(12px) rotate(9deg)}.b1.pb .pk.a{transform:translateY(12px) rotate(-9deg)}
+.b1.pa .vs2,.b1.pb .vs2{opacity:0;transition:opacity 200ms}
+.b1.pa .peek,.b1.pb .peek{transform:translateY(-10px)}
+
+/* ── B2 피크닉 — 깅엄 체크 식탁보 위에 놓인 트럼프 두 장, 포커 칩 VS ── */
+.b2{background-color:#F8EEF1;background-image:linear-gradient(90deg,rgba(221,175,183,.35) 50%,transparent 50%),linear-gradient(rgba(221,175,183,.35) 50%,transparent 50%);background-size:36px 36px}
+.b2 .memo{position:absolute;left:28px;right:28px;top:20px;height:96px;border-radius:6px;background:#fff;box-shadow:0 8px 16px -10px rgba(57,68,77,.35);transform:rotate(-1.5deg)}
+.b2 .memo::before{content:"";position:absolute;left:50%;top:-10px;width:70px;height:20px;margin-left:-35px;background:rgba(214,234,248,.85);transform:rotate(3deg)}
+.b2 .memo .lbl2{position:absolute;left:0;right:0;top:16px;display:flex;justify-content:center;align-items:center;gap:6px;font:700 12px/16px var(--sans);color:var(--n700)}
+.b2 .memo .qq{top:40px;left:10px;right:10px}
+.b2 .pk{top:150px;width:138px;height:206px;border-radius:14px;background:#fff;box-shadow:0 10px 18px -8px rgba(57,68,77,.35),0 0 0 1px rgba(57,68,77,.12);text-align:center;padding-top:30px}
+.b2 .pk::after{content:"";position:absolute;inset:7px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(57,68,77,.15);pointer-events:none}
+.b2 .pk.a{left:22px;transform:rotate(-7deg)}.b2 .pk.b{right:22px;transform:rotate(6deg)}
+.b2 .ix{position:absolute;font:900 16px/16px var(--sans);text-align:center}
+.b2 .ix small{display:block;font-size:10px;margin-top:1px}
+.b2 .ix.tl{left:14px;top:12px}.b2 .ix.br{right:14px;bottom:12px;transform:rotate(180deg)}
+.b2 .pk.a .ix{color:var(--s600)}.b2 .pk.b .ix{color:var(--r600)}
+.b2 .pk .pic{margin:0 auto -2px}
+.b2 .chip{position:absolute;left:50%;top:232px;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:2;
+  box-shadow:0 4px 8px -2px rgba(57,68,77,.3),inset 0 0 0 5px #F3EDDE,inset 0 0 0 7px var(--n800);
+  background-image:repeating-conic-gradient(var(--r300) 0 15deg,#fff 15deg 45deg);transition:opacity 200ms}
+.b2 .chip span{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--n800);display:grid;place-items:center;font:900 14px/1 var(--sans);color:var(--n800)}
+.b2 .tip2{left:50%;bottom:24px;transform:translateX(-50%);white-space:nowrap}
+.b2.pa .pk.a{transform:rotate(-2deg) translateY(-14px) scale(1.05)}
+.b2.pb .pk.b{transform:rotate(2deg) translateY(-14px) scale(1.05)}
+.b2.pa .pk.b{transform:rotate(14deg) translate(16px,22px)}.b2.pb .pk.a{transform:rotate(-14deg) translate(-16px,22px)}
+.b2.pa .chip,.b2.pb .chip{opacity:0}
+
+/* ── B3 밤하늘 모빌 — 연보랏빛 밤, 달 · 별, 실에 매달려 흔들리는 카드 두 장 ── */
+.b3{background:#DCDDF2}
+.b3 .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff}
+.b3 .moon{position:absolute;right:26px;top:22px;width:40px;height:40px;border-radius:50%;box-shadow:inset -10px 4px 0 0 #FFF7D6;transform:rotate(-18deg)}
+.b3 .lbl3{position:absolute;left:22px;top:24px;display:flex;align-items:center;gap:6px;font:700 12px/16px var(--sans);color:var(--n700)}
+.b3 .qq{top:50px;left:22px;right:70px;text-align:left;font:400 27px/36px var(--serif);letter-spacing:-.5px}
+.b3 .pk{top:0;width:136px;height:300px;transform-origin:50% 0;text-align:center}
+.b3 .pk.a{left:24px}.b3 .pk.b{right:24px}
+.b3 .rod{position:absolute;left:38px;right:38px;top:110px;height:3px;border-radius:2px;background:var(--n700);opacity:.5}
+.b3 .str{position:absolute;left:50%;top:112px;width:1.5px;height:18px;margin-left:-.75px;background:var(--n700);opacity:.55}
+.b3 .knot{position:absolute;left:50%;top:124px;width:12px;height:12px;margin-left:-6px;color:#fff}
+.b3 .face2{position:absolute;left:0;right:0;top:134px;height:166px;border-radius:22px;background:#fff;box-shadow:0 12px 22px -12px rgba(57,68,77,.45);padding-top:8px}
+.b3 .pk.a .face2{box-shadow:inset 0 0 0 2px var(--s300),0 12px 22px -12px rgba(57,68,77,.45)}
+.b3 .pk.b .face2{box-shadow:inset 0 0 0 2px var(--r300),0 12px 22px -12px rgba(57,68,77,.45)}
+.b3 .mk3{position:absolute;left:12px;top:10px;font:400 18px/1 var(--serif);color:var(--n800)}
+.b3 .pk .pic{margin:0 auto -6px}
+.b3 .ans{font:400 26px/32px var(--serif)}
+.b3 .sway{animation:sway 3.6s ease-in-out infinite}
+.b3 .pk.b.sway{animation-delay:-1.8s}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.b3 .vs3{position:absolute;left:50%;top:330px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:#FFF7D6;display:grid;place-items:center;font:400 16px/1 var(--serif);color:var(--n800);box-shadow:0 0 0 6px rgba(255,247,214,.45);transition:opacity 200ms}
+.b3 .tip2{left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.85);box-shadow:none}
+.b3.pa .pk.a,.b3.pb .pk.b{animation:none;transform:translateY(16px) scale(1.04)}
+.b3.pa .pk.b{animation:none;transform:rotate(5deg)}.b3.pb .pk.a{animation:none;transform:rotate(-5deg)}
+.b3.pa .vs3,.b3.pb .vs3{opacity:0}
+
+/* ── B4 편지 봉투 — 크림 종이 위 봉투 두 통, 왁스 실링 VS, 고르면 덮개가 열리고 편지가 올라옴 ── */
+.b4{background-color:var(--g50);background-image:radial-gradient(rgba(59,46,17,.08) 1px,transparent 1px);background-size:14px 14px}
+.b4 .lbl4{position:absolute;left:0;right:0;top:24px;display:flex;justify-content:center;align-items:center;gap:6px;font:700 12px/16px var(--sans);color:var(--n700)}
+.b4 .qq{top:48px;font:400 27px/36px var(--serif);letter-spacing:-.5px}
+.b4 .pk{top:126px;width:140px;height:220px}
+.b4 .pk.a{left:18px}.b4 .pk.b{right:18px}
+.b4 .back,.b4 .pocket,.b4 .flap{position:absolute;left:0;right:0;top:70px;bottom:0;border-radius:10px}
+.b4 .back{box-shadow:0 12px 20px -12px rgba(59,46,17,.45)}
+.b4 .pk.a .back{background:#C9E1F3}.b4 .pk.b .back{background:#EFD7DD}
+.b4 .letter{position:absolute;left:10px;right:10px;top:80px;height:136px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(57,68,77,.12);text-align:center;padding-top:8px;z-index:1;transition:transform 440ms var(--ease-io) 140ms}
+.b4 .letter .pic{margin:0 auto}
+.b4 .letter .pct{margin-top:0}
+.b4 .pocket{z-index:2;clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,0 100%);text-align:center;padding-top:62px}
+.b4 .pk.a .pocket{background:var(--s100)}.b4 .pk.b .pocket{background:var(--r100)}
+.b4 .pocket .ans{font:400 30px/36px var(--serif)}
+.b4 .flap{bottom:auto;height:66px;z-index:3;border-radius:10px 10px 0 0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform 320ms var(--ease-io),z-index 0s 160ms}
+.b4 .pk.a .flap{background:#B7D7EC}.b4 .pk.b .flap{background:#EBD0D5}
+.b4 .stampbox{position:absolute;right:9px;top:120px;width:26px;height:30px;border:1.5px dashed var(--n700);border-radius:3px;background:#fff;display:grid;place-items:center;font:900 13px/1 var(--sans);color:var(--n800);z-index:4}
+.b4 .seal{position:absolute;left:50%;top:200px;width:58px;height:58px;margin-left:-29px;display:grid;place-items:center;z-index:5;transition:opacity 200ms}
+.b4 .seal svg{position:absolute;inset:0}
+.b4 .seal span{position:relative;font:400 16px/1 var(--serif);color:var(--n800)}
+.b4 .tip2{left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap}
+.b4 .stamp2{top:30px;right:-12px}
+.b4.pa .pk.a .flap,.b4.pb .pk.b .flap{transform:scaleY(-1);z-index:0}
+.b4.pa .pk.a .letter,.b4.pb .pk.b .letter{transform:translateY(-86px)}
+.b4.pa .seal,.b4.pb .seal{opacity:0}
+.b4.pa .pk.b,.b4.pb .pk.a{transform:translateY(16px)}

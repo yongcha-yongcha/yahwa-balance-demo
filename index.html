@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 밸런스 · 시연</title>
+<link rel="stylesheet" href="concepts.css">
+<link rel="stylesheet" href="backs.css">
+<style>
+/* ── 페이지: 가운데 폰, 오른쪽 시연도구 ── */
+.page{display:flex;justify-content:center;align-items:flex-start;gap:40px;min-height:100vh;padding:40px 24px 64px}
+.stage{flex:none;width:390px}
+.stage .eyebrow{margin-bottom:4px}
+.stage h1{margin:0 0 16px;font:400 26px/1.35 var(--serif);color:var(--n900)}
+.phone.tall{height:740px;transform-origin:0 0}
+.tool{flex:none;width:320px;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:20px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--n100)}
+.tool h2{margin:0;font:700 15px/22px var(--sans);color:var(--n900)}
+.tool .g{margin-top:20px}
+.tool .g > p{font:600 12px/18px var(--sans);color:var(--n600)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ctl button{height:34px;padding:0 12px;border-radius:10px;border:0;background:var(--n50);font:500 13px/34px var(--sans);color:var(--n700);cursor:pointer;transition:background-color 150ms ease,color 150ms ease}
+.ctl button[aria-pressed=true]{background:var(--n900);color:#fff}
+.ctl button:focus-visible{outline:2px solid var(--s500);outline-offset:2px}
+.memo2{margin-top:24px;padding-top:18px;border-top:1px solid var(--n100);font-size:12.5px;line-height:1.7;color:var(--n700)}
+.memo2 b{color:var(--n900);font-weight:600}
+.memo2 ul{margin:6px 0 0;padding-left:16px}
+.memo2 li + li{margin-top:2px}
+.copied{margin-left:6px;font-size:12px;color:var(--s600)}
+@media (max-width:820px){
+  .page{flex-direction:column;align-items:center;gap:24px;padding:24px 16px 48px}
+  .tool{position:static;width:100%;max-width:390px;max-height:none}
+}
+
+/* ── 뒤집기: 카드 한 장에 앞(표지) · 뒤(게임) ── */
+.flipper{position:absolute;left:30px;top:0;width:330px;height:489px;perspective:1400px}
+.flipper .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 640ms var(--ease-io)}
+.flipper.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flipper .in{transition:none}}
+.row2{position:absolute;left:30px;right:30px;top:654px;height:52px}
+.row2 button{width:100%;height:52px;border:0;border-radius:12px;background:var(--s600);color:#fff;font:600 15px/21px var(--sans);cursor:pointer;transition:transform 120ms var(--ease-out),opacity 200ms}
+.row2 button:active{transform:scale(.97)}
+
+/* ── 표지 ── */
+.cover{background:var(--r100)}
+.cover .rays{position:absolute;left:50%;top:268px;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0 7deg,rgba(255,255,255,0) 7deg 18deg);
+  -webkit-mask:radial-gradient(closest-side,#000 30%,transparent 72%);mask:radial-gradient(closest-side,#000 30%,transparent 72%)}
+.cover .ribbon{position:absolute;left:-40px;right:-40px;top:230px;height:120px}
+.cover .top{position:absolute;left:0;right:0;top:22px;display:flex;justify-content:center}
+.cover .tag{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--n800);font:700 12px/1 var(--sans);color:var(--n800)}
+.cover .ttl{position:absolute;left:0;right:0;top:60px;display:flex;justify-content:center;align-items:center;text-align:center;color:var(--n800)}
+.ttl span{font:inherit;letter-spacing:inherit;color:inherit}
+/* T1 깔끔 굵게 */
+.t1 .ttl{font:900 40px/48px var(--sans);letter-spacing:-1.8px}
+.t1 .ttl em{font-style:normal;margin-left:8px}
+/* T2 명조 — 앱 제목과 같은 고운바탕, 양옆 얇은 선 */
+.t2 .ttl{font:400 38px/48px var(--serif);letter-spacing:-1px;gap:12px}
+.t2 .ttl::before,.t2 .ttl::after{content:"";width:22px;height:1.5px;background:var(--n800);opacity:.5}
+.t2 .ttl em{font-style:normal}
+.cover .sub{position:absolute;left:0;right:0;top:112px;text-align:center;font:800 13px/18px var(--sans);letter-spacing:.2px;color:var(--n800)}
+.cover .hero{position:absolute;left:50%;top:150px;width:290px;height:250px;margin-left:-145px}
+.cover .foot2{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center}
+.cover .foot2 span{display:flex;align-items:center;gap:6px;height:30px;padding:0 14px;border-radius:15px;background:rgba(255,255,255,.8);font:600 12px/1 var(--sans);color:var(--n700)}
+.cover .foot2 i{width:6px;height:6px;border-radius:3px;background:var(--r500)}
+/* 둥둥 — 캐릭터는 천천히 떠오르고, 발밑 그림자는 떠오를 때 작아져요 */
+.cover .hero .float{position:absolute;left:10px;top:-14px;width:270px;height:270px;object-fit:contain;animation:float 3.2s ease-in-out infinite}
+.cover .hero .float-shadow{position:absolute;left:50%;top:236px;width:120px;height:14px;margin-left:-60px;border-radius:50%;background:rgba(57,68,77,.14);animation:floatShadow 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes floatShadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.78);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.cover .hero .float,.cover .hero .float-shadow{animation:none}}
+
+/* 오락기에서 B를 골랐을 때(A와 같은 규칙) */
+.c2.pb .btn.b{transform:translateY(5px);box-shadow:0 0 0 var(--n800)}
+.c2.pb .pan.b{background:var(--r200)}
+.c2.pb .pan.a{opacity:.45}
+.c2.pb .vs{opacity:0}
+.c2 [data-pick]{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="stage">
+    <p class="eyebrow">야화 · 인연 홈 · 시안 11-28</p>
+    <h1>오늘의 밸런스</h1>
+    <div class="phone tall" id="demo"></div>
+  </div>
+
+  <aside class="tool" aria-label="시연도구">
+    <h2>시연도구</h2>
+
+    <div class="g"><p>화면</p>
+      <div class="ctl" id="scr">
+        <button data-s="cover">표지</button>
+        <button data-s="open">열린 뒤</button>
+        <button data-s="a">부먹 고름</button>
+        <button data-s="b">찍먹 고름</button>
+      </div>
+    </div>
+
+    <div class="g"><p>제목 스타일</p>
+      <div class="ctl" id="tts">
+        <button data-v="t1">T1 깔끔 굵게</button>
+        <button data-v="t2">T2 명조</button>
+      </div>
+    </div>
+
+    <div class="g"><p>표지 캐릭터</p>
+      <div class="ctl" id="chars">
+        <button data-v="7">7 정면</button>
+        <button data-v="8">8 윙크</button>
+        <button data-v="9">9 모아 쥐기</button>
+      </div>
+    </div>
+
+    <div class="g"><p>뒷면 컨셉</p>
+      <div class="ctl" id="backs">
+        <button data-v="b2">피크닉</button>
+        <button data-v="b3">밤하늘 모빌</button>
+        <button data-v="c2">오락기</button>
+      </div>
+    </div>
+
+    <div class="g">
+      <div class="ctl"><button id="share">지금 조합 링크 복사</button><span class="copied" id="copied" aria-live="polite"></span></div>
+    </div>
+
+    <div class="memo2">
+      <p><b>이렇게 써요</b></p>
+      <ul>
+        <li>표지에서 <b>[열어보기]</b>를 누르면 카드가 뒤집혀요.</li>
+        <li>뒷면에서는 <b>카드를 바로 눌러</b> 골라요. 따로 고르기 버튼은 없어요.</li>
+        <li>고르면 내 쪽에 '골랐어요'가 찍히고, 고른 비율이 나와요.</li>
+      </ul>
+      <p style="margin-top:12px"><b>기획 메모</b></p>
+      <ul>
+        <li>하루 한 문제, 모두에게 같은 질문이 나가요.</li>
+        <li>고르면 같은 쪽을 고른 한 사람을 새 인연으로 소개해요.</li>
+        <li>같은 답을 고른 사람에게만 프로필에 "전 부먹파예요" 칩이 보여요.</li>
+        <li>칩은 새 질문에 답하면 바뀌고, 이틀 동안 참여하지 않으면 사라져요.</li>
+      </ul>
+      <p style="margin-top:12px">시안이라 질문 · 비율 · 날짜는 샘플이에요. 실제 회원 정보나 서버와는 연결되어 있지 않아요.</p>
+    </div>
+  </aside>
+</div>
+
+<script src="pics.js"></script>
+<script src="cards.js"></script>
+<script>
+const RIBBON = `<svg class="ribbon" viewBox="0 0 410 120" preserveAspectRatio="none"><path d="M0 70C70 20 130 110 205 62S340 10 410 60" fill="none" stroke="#E4DDF2" stroke-width="26" stroke-linecap="round" opacity=".9"/></svg>`;
+const heroImg = (n) => `<span class="float-shadow"></span><img class="float" src="img/char/heart-${n}.png" width="270" height="270" alt="양손에 A · B 카드를 든 하트 캐릭터">`;
+const COVER = () => `<div class="rays"></div>${RIBBON}
+  <div class="top"><span class="tag">${BAL('')}둘 중 하나만 골라요</span></div>
+  <p class="ttl"><span>오늘의</span><em>밸런스</em></p>
+  <p class="sub">하루 한 판 · 같은 쪽을 고른 한 사람을 소개해요</p>
+  <div class="hero">${heroImg(S.ch)}</div>
+  <div class="foot2"><span><i></i>${Q.date} 질문이 도착했어요</span></div>`;
+
+// 상태는 주소(?tt=t1&ch=7&back=b2&s=cover)에 담아서, 링크를 보내면 같은 조합이 열려요
+const P = new URLSearchParams(location.search);
+const pickOf = (v, list, d) => (list.includes(v) ? v : d);
+const S = {
+  tt: pickOf(P.get('tt'), ['t1', 't2'], 't1'),
+  ch: pickOf(P.get('ch'), ['7', '8', '9'], '7'),
+  back: pickOf(P.get('back'), ['b2', 'b3', 'c2'], 'b2'),
+  open: false, pick: '',
+};
+const s0 = P.get('s');
+if (s0 === 'open' || s0 === 'a' || s0 === 'b') { S.open = true; S.pick = s0 === 'open' ? '' : s0; }
+
+const demo = document.getElementById('demo');
+const screenName = () => (!S.open ? 'cover' : S.pick || 'open');
+
+function sync() {
+  const q = new URLSearchParams({ tt: S.tt, ch: S.ch, back: S.back, s: screenName() });
+  history.replaceState(null, '', `?${q}`);
+  const mark = (id, v) => document.querySelectorAll(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.v ?? b.dataset.s) === v)));
+  mark('tts', S.tt); mark('chars', S.ch); mark('backs', S.back); mark('scr', screenName());
+}
+
+function render() {
+  demo.innerHTML = `${SB}${HEAD}<div class="deck">
+    <div class="flipper${S.open ? ' open' : ''}"><div class="in">
+      <div class="face front cover ${S.tt}">${COVER()}</div>
+      <div class="face back ${S.back}${S.pick ? ' p' + S.pick : ''}">${C[S.back].html(S.pick)}</div>
+    </div></div><div class="card nx"></div></div>
+    <div class="row2">${S.open ? '' : '<button id="openBtn">열어보기</button>'}</div>`;
+  demo.querySelectorAll('.face.back [data-pick]').forEach((el) => {
+    el.style.cursor = 'pointer';
+    el.onclick = () => { if (S.pick) return; S.pick = el.dataset.pick; render(); };
+  });
+  const b = document.getElementById('openBtn');
+  if (b) b.onclick = () => {
+    S.open = true; demo.querySelector('.flipper').classList.add('open'); b.style.opacity = '0';
+    setTimeout(render, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 660);
+  };
+  sync();
+}
+
+const on = (id, fn) => document.querySelectorAll(`#${id} button`).forEach((b) => (b.onclick = () => { fn(b.dataset.v ?? b.dataset.s); render(); }));
+on('tts', (v) => { S.tt = v; S.open = false; S.pick = ''; });
+on('chars', (v) => { S.ch = v; S.open = false; S.pick = ''; });
+on('backs', (v) => { S.back = v; S.pick = ''; });
+on('scr', (v) => { S.open = v !== 'cover'; S.pick = v === 'a' || v === 'b' ? v : ''; });
+
+document.getElementById('share').onclick = async () => {
+  const out = document.getElementById('copied');
+  try { await navigator.clipboard.writeText(location.href); out.textContent = '복사했어요'; }
+  catch { out.textContent = '주소창의 링크를 복사해 주세요'; }
+  setTimeout(() => (out.textContent = ''), 2000);
+};
+
+// 좁은 화면(휴대폰)에서는 폰 틀을 화면 폭에 맞춰 줄여요
+function fit() {
+  const k = Math.min(1, (document.querySelector('.stage').parentElement.clientWidth - 32) / 390);
+  demo.style.transform = k < 1 ? `scale(${k})` : '';
+  demo.style.marginBottom = k < 1 ? `${740 * (k - 1)}px` : '';
+  document.querySelector('.stage').style.width = k < 1 ? `${390 * k}px` : '';
+}
+addEventListener('resize', fit);
+fit();
+render();
+</script>
+</body>
+</html>
